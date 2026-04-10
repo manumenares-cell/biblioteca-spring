@@ -10,15 +10,29 @@ import java.util.List;
 public class LibroRepository {
 
 
-    private List<Libro> listalibros = new ArrayList<>();
+    private List<Libro> listaLibros = new ArrayList<>();
 
+
+    public LibroRepository() {
+        
+        listaLibros.add(new Libro(1, "9789569646638", "Fuego y Sangre", "Penguin Random House Grupo Editorial", 2018, "George R. R. Martin"));
+        listaLibros.add(new Libro(2, "9789563494150", "Quique Hache: El Mall Embrujado y Otras Historias", "Sm Ediciones", 2014, "Sergio Gomez"));
+        listaLibros.add(new Libro(3, "9781484256251", "Spring Boot Persistence Best Practices", "Apress", 2020, "Anghel Leonard"));
+        listaLibros.add(new Libro(4, "9789566075752", "Harry Potter y la piedra filosofal", "Salamandra", 2024, "J. K. Rowling"));
+        listaLibros.add(new Libro(5, "9780439139601", "Harry Potter y el prisionero de Azkaban", "Scholastic", 1999, "J. K. Rowling"));
+        listaLibros.add(new Libro(6, "9780439136365", "Harry Potter y el cáliz de fuego", "Scholastic", 2000, "J. K. Rowling"));
+        listaLibros.add(new Libro(7, "9780321127426", "Effective Java", "AddisonWesley", 2008, "Joshua Bloch"));
+        listaLibros.add(new Libro(8, "9780134685991", "Clean Architecture", "Prentice Hall", 2017, "Robert C. Martin"));
+        listaLibros.add(new Libro(9, "9780201633610", "Design Patterns", "AddisonWesley", 1994, "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides"));
+        listaLibros.add(new Libro(10, "9780132350884", "Clean Code", "Prentice Hall", 2008, "Robert C. Martin"));
+    }
 
     public List<Libro> obteneLibros() {
-        return listalibros;
+        return listaLibros;
     }
 
     public Libro buscarPorId(int id) {
-        for (Libro libro : listalibros) {
+        for (Libro libro : listaLibros) {
             if (libro.getId() == id) {
                 return libro;
             }
@@ -27,7 +41,7 @@ public class LibroRepository {
     }
 
     public Libro buscarPorIsbn(String isbn) {
-        for (Libro libro : listalibros) {
+        for (Libro libro : listaLibros) {
             if (libro.getIsbn().equals(isbn)) {
                 return libro;
             }
@@ -37,7 +51,7 @@ public class LibroRepository {
 
 
     public Libro guardar(Libro lib) {
-        listalibros.add(lib);
+        listaLibros.add(lib);
         return lib;
     }
 
@@ -45,8 +59,8 @@ public class LibroRepository {
         int id = 0;
         int idPosicion = 0;
 
-        for (int i = 0; i < listalibros.size(); i++) {
-            if (listalibros.get(i).getId() == lib.getId()) {
+        for (int i = 0; i < listaLibros.size(); i++) {
+            if (listaLibros.get(i).getId() == lib.getId()) {
                 id = lib.getId();
                 idPosicion = i;
             }
@@ -62,28 +76,32 @@ public class LibroRepository {
         libro1.setIsbn(lib.getIsbn());
 
 
-        listalibros.set(idPosicion, libro1);
+        listaLibros.set(idPosicion, libro1);
         return libro1;
     }
 
     public void eliminar(int id) {
         Libro libro = buscarPorId(id);
         if (libro != null) {
-            listalibros.remove(libro);
+            listaLibros.remove(libro);
         }
 
         int idPosicion = 0;
-        for (int i = 0; i < listalibros.size(); i++) {
-            if (listalibros.get(i).getId() ==id) {
+        for (int i = 0; i < listaLibros.size(); i++) {
+            if (listaLibros.get(i).getId() ==id) {
                 idPosicion = i;
                 break;
             }
         }
 
         if (idPosicion > 0) {
-            listalibros.remove(idPosicion);
+            listaLibros.remove(idPosicion);
         }
 
-        listalibros.removeIf(x -> x.getId() ==id);
+        listaLibros.removeIf(x -> x.getId() ==id);
+    }
+
+    public int totalLibros() {
+        return listaLibros.size();
     }
 }

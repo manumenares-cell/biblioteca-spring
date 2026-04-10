@@ -33,6 +33,13 @@ public class LibroService {
         libroRepository.eliminar(id);
         return "producto eliminado";
     }
+
+    public int totallibrosV1() {
+        return libroRepository.obteneLibros().size();
+    }
     
+    public int totallibrosV2() {
+        return libroRepository.totalLibros();
+    }
 
 }

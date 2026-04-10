@@ -41,6 +41,12 @@ public class LibroController {
     }
 
 
+    @GetMapping("/total")
+    public int totallibrosV2(){
+        return libroService.totallibrosV2();
+    }
+
+
 
 
 
